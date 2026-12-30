@@ -16,6 +16,10 @@ RUN apt-get update \
     && groupadd --system wisecow \
     && useradd --system --gid wisecow --home-dir /app --shell /usr/sbin/nologin wisecow
 
+# Debian installs cowsay and fortune under /usr/games, which is not on
+# the default container PATH, so wisecow.sh cannot find them without this.
+ENV PATH="/usr/games:${PATH}"
+
 WORKDIR /app
 COPY wisecow.sh /app/wisecow.sh
 RUN chmod +x /app/wisecow.sh \
